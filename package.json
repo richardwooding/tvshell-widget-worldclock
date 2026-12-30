@@ -1,16 +1,19 @@
 {
-  "name": "tvshell-widget-weather",
+  "name": "tvshell-widget-worldclock",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
     "pack": "npm run build && rm -f widget.zip && zip -r widget.zip tvshell-widget.json dist && shasum -a 256 widget.zip > widget.zip.sha256"
   },
   "dependencies": {
     "@richardwooding/tvshell-widget-sdk": "^0.1.0"
   },
   "devDependencies": {
+    "happy-dom": "^21.0.4",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

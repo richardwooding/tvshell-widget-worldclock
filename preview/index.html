@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>World clocks preview</title>
+<style>
+  body{margin:0;padding:20px;background:#223;color:#fff;font-family:system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+  .tile{--tv-text:#fff;--tv-muted:rgb(255 255 255/68%);--tv-accent:#4af;--tv-font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--tv-gap:4cqmin;
+        container-type:size;background:rgb(20 22 30/72%);border-radius:16px;overflow:hidden;color:var(--tv-text);font-family:var(--tv-font)}
+  figure{margin:0} figcaption{font-size:12px;opacity:.6;margin-bottom:4px}
+</style>
+</head>
+<body>
+<script type="module">
+  // Dev preview: mounts the widget at every manifest size with a few settings.
+  // Run `npx vite` and open /preview/.
+  import { createWidget } from "../src/widget.ts";
+  import manifest from "../tvshell-widget.json";
+
+  const scenarios = [
+    { name: "defaults", settings: {} },
+    { name: "6 places, 12 h, seconds", settings: { format24h: false, showSeconds: true,
+      zones: "Cape Town = Africa/Johannesburg\nLondon = Europe/London\nAmerica/New_York\nIndia = Asia/Kolkata\nAustralia/Sydney\nHonolulu = Pacific/Honolulu" } },
+    { name: "bad zone", settings: { zones: "America/Los_Angeles\nOffice = Mars/Olympus\nKathmandu = Asia/Kathmandu\nAsia/Tokyo" } },
+  ];
+  const noop = () => () => {};
+  for (const sc of scenarios) {
+    for (const s of manifest.sizes) {
+      const fig = document.createElement("figure");
+      const cap = document.createElement("figcaption");
+      cap.textContent = `${s.w}×${s.h} · ${sc.name}`;
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      const width = s.w * 55, height = s.h * 50;
+      tile.style.width = width + "px";
+      tile.style.height = height + "px";
+      const root = document.createElement("div");
+      root.style.cssText = "width:100%;height:100%";
+      tile.append(root);
+      fig.append(cap, tile);
+      document.body.append(fig);
+      createWidget().mount(root, {
+        id: manifest.id, instanceId: "p", settings: sc.settings, theme: { accent: "#4af" },
+        size: { w: s.w, h: s.h, width, height }, interactive: false,
+        onSettings: noop, onSize: noop, onVisibility: noop, onFocus: noop, onEnter: noop, onExit: noop, onKey: noop,
+        exit() {}, fetch: () => Promise.reject(new Error("offline")), asset: (p) => p,
+      });
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,25 +1,26 @@
 {
-  "id": "io.github.your-name.weather",
-  "name": "Weather",
+  "id": "io.github.richardwooding.worldclock",
+  "name": "World clocks",
   "version": "0.1.0",
-  "description": "Current temperature from Open-Meteo (no API key needed).",
-  "author": "Your Name",
-  "homepage": "https://github.com/your-name/tvshell-widget-weather",
+  "description": "The time in several places side by side, with the day and hours ahead or behind. Works offline.",
+  "author": "Richard Wooding",
+  "homepage": "https://github.com/richardwooding/tvshell-widget-worldclock",
   "entry": "dist/index.js",
-  "sizes": [{ "w": 6, "h": 3 }, { "w": 4, "h": 3 }],
+  "sizes": [{ "w": 12, "h": 3 }, { "w": 8, "h": 3 }, { "w": 6, "h": 6 }, { "w": 16, "h": 3 }],
   "interactive": false,
-  "minRefreshSeconds": 600,
-  "permissions": {
-    "hosts": ["api.open-meteo.com"]
-  },
+  "permissions": {},
   "settings": {
     "type": "object",
-    "required": ["latitude", "longitude"],
     "properties": {
-      "place": { "type": "string", "title": "Place name", "default": "Cape Town" },
-      "latitude": { "type": "number", "title": "Latitude", "default": -33.92, "minimum": -90, "maximum": 90 },
-      "longitude": { "type": "number", "title": "Longitude", "default": 18.42, "minimum": -180, "maximum": 180 },
-      "units": { "type": "string", "title": "Units", "enum": ["celsius", "fahrenheit"], "default": "celsius" }
+      "zones": {
+        "type": "string",
+        "format": "textarea",
+        "title": "Places",
+        "description": "One per line as Label = Area/City, for example \"Sydney = Australia/Sydney\". A line with just Area/City uses the city as the label. Up to 6.",
+        "default": "London = Europe/London\nNew York = America/New_York\nTokyo = Asia/Tokyo"
+      },
+      "format24h": { "type": "boolean", "title": "24-hour clock", "default": true },
+      "showSeconds": { "type": "boolean", "title": "Show seconds", "default": false }
     }
   }
 }

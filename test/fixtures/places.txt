@@ -1,0 +1,9 @@
+# My places
+Home = Africa/Johannesburg
+  Mum =  Europe/London  
+
+America/New_York
+India = Asia/Kolkata
+Office = Mars/Olympus_Mons
+Asia/Ho_Chi_Minh
+Australia/Sydney
